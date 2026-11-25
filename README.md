@@ -13,10 +13,13 @@ Each project is its own GitHub repository with a reproducible pipeline, offline 
 | 3 | Geohash Demand Forecast | Uber Pickups NYC (2014) | XGBoost with lag and POI features, `RandomizedSearchCV` | [geohash-demand-forecast-xgboost](https://github.com/Patotricks15/geohash-demand-forecast-xgboost) |
 | 4 | Price Elasticity Log-Log | Uber & Lyft Cab Prices (Boston quotes) | Log-log regression with HC3 robust standard errors | [price-elasticity-loglog](https://github.com/Patotricks15/price-elasticity-loglog) |
 | 5 | Surge Multiplier Heatmap | PR01 predictions | Capped, gated surge rule smoothed into a demand-weighted heatmap | [surge-multiplier-heatmap](https://github.com/Patotricks15/surge-multiplier-heatmap) |
+| 6 | ETA Travel Time (LightGBM) | NYC taxi trips (`anandaramg/taxi-trip-data-nyc`, pending verification) | LightGBM regression on trip features, with a schema check before the run | [eta-travel-time-lgbm](https://github.com/Patotricks15/eta-travel-time-lgbm) |
+| 7 | GPS Map Matching (HMM) | Recorded GPS trajectories (`taxi-trajectory`) with synthetic noise added | Hidden Markov Model map matching on an OSM graph | [gps-map-matching-hmm](https://github.com/Patotricks15/gps-map-matching-hmm) |
+| 8 | Pricing A/B Test with CUPED | None yet: design only | CUPED-adjusted A/B test readout | [pricing-ab-test-cuped](https://github.com/Patotricks15/pricing-ab-test-cuped) |
 
-## Not yet built
+## Not yet built / blocked
 
-- **ETA Travel Time (LightGBM)** and **GPS Map Matching (HMM)**: the data needs verification first.
+- **ETA Travel Time (LightGBM)** and **GPS Map Matching (HMM)**: the notebooks have not been run. The data source must be verified first (ETA) or attached in a Kaggle Notebook (GPS).
 - **Pricing A/B Test with CUPED**: design only. No public dataset has arm assignment, so it needs real experiment logs.
 
 ## Key limitations
