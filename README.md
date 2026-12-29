@@ -4,6 +4,32 @@ A portfolio of independent, production-style projects on the routing and pricing
 
 Each project is its own GitHub repository with a reproducible pipeline, offline tests, an executed notebook with figures, and a README that states its data, method, and limitations. Shared map and graph helpers live in `routes-pricing-shared`, pinned by tag `v0.2.0`.
 
+## System design overview
+
+This is a conceptual ride-hailing architecture connecting the separate
+projects; it is not an implemented end-to-end platform.
+
+```mermaid
+flowchart LR
+    A["Trip requests and GPS observations"] --> B["Validate and map-match locations"]
+    M["Street graph"] --> B
+    B --> C["Routing and ETA estimates"]
+    B --> D["Geohash demand forecasts"]
+    D --> E["Driver repositioning recommendations"]
+    C --> E
+    D --> F["Capped and gated surge policy"]
+    G["Price elasticity estimates"] --> F
+    C --> H["Trip and price proposals"]
+    F --> H
+    H --> I["Trip outcomes and experiment assignments"]
+    E --> I
+    I --> J["Monitor service, pricing and forecast quality"]
+    J --> D
+```
+
+The surge study uses a demand-history proxy rather than observed driver supply;
+ETA, map matching and pricing experiments have the limitations noted below.
+
 ## Projects
 
 | # | Name | Dataset | Main method | Repository |
